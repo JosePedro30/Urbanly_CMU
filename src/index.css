@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Urbanly Design System */
+
+@layer base {
+  :root {
+    /* Primary Navy Blue */
+    --background: 200 35% 15%;
+    --foreground: 0 0% 100%;
+
+    /* Cards and surfaces */
+    --card: 200 35% 20%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 200 35% 18%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Primary accent - Yellow/Gold */
+    --primary: 45 100% 51%;
+    --primary-foreground: 200 35% 15%;
+
+    /* Secondary - Lighter navy */
+    --secondary: 200 30% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 200 25% 30%;
+    --muted-foreground: 200 15% 65%;
+
+    /* Accent */
+    --accent: 200 30% 28%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 100% 51%;
+    --warning-foreground: 200 35% 15%;
+
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 200 25% 30%;
+    --input: 200 25% 25%;
+    --ring: 45 100% 51%;
+
+    --radius: 0.75rem;
+
+    /* Navigation */
+    --nav-background: 200 35% 12%;
+    --nav-foreground: 200 15% 65%;
+    --nav-active: 45 100% 51%;
+
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 200 35% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 45 100% 51%;
+    --sidebar-primary-foreground: 200 35% 15%;
+    --sidebar-accent: 200 30% 25%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 200 25% 30%;
+    --sidebar-ring: 45 100% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar for mobile feel */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 16px);
+  }
+}
